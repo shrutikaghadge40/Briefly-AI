@@ -1,0 +1,44 @@
+{
+  "name": "briefly-ai",
+  "version": "1.0.0",
+  "description": "Briefly AI – Smart Project Requirement Analyzer by Team Innovex (SVIT, Sinnar, Nashik)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage --runInBand"
+  },
+  "keywords": [
+    "requirement-analyzer",
+    "project-brief",
+    "saas",
+    "nodejs",
+    "express",
+    "mongodb",
+    "gemini-api",
+    "team-innovex"
+  ],
+  "author": "Team Innovex - SVIT, Sinnar, Nashik",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^1.29.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

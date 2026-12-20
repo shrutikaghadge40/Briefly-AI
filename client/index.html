@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Briefly AI transforms vague client requests into clear, structured, editable, and quote-verified project briefs." />
+  <title>Briefly AI — From Vague Requests to Clear Project Briefs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <div id="landing-page">
+    <header class="landing-nav">
+      <div class="landing-nav-inner">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M9 12l2 2 4-4" />
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+          </span>
+          Briefly AI
+        </a>
+
+        <nav class="landing-links" aria-label="Primary">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#benefits">Benefits</a>
+        </nav>
+
+        <div class="landing-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-landing-signin">Sign In</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-landing-get-started">Get Started</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="container hero">
+        <div>
+          <h1>Turn Vague Requests Into <span>Clear Project Briefs.</span></h1>
+          <p class="hero-lead">
+            Briefly AI separates informal client chats and emails into <strong>Confirmed</strong>,
+            <strong>Unclear</strong>, and <strong>Missing</strong> requirements — backed by verbatim Quote Lock
+            verification, negation awareness, and a persistent Client Answer Loop.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-hero-start">Get Started — Analyze a
+              Request</button>
+            <button type="button" class="btn btn-secondary btn-lg" id="btn-hero-demo">Try Example Request</button>
+          </div>
+          <div class="hero-trust">
+            <span>&#10003; Zero invented requirements</span>
+            <span>&#10003; Exact source quote verification</span>
+            <span>&#10003; Optional Gemini AI second reader</span>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-label="Live analysis preview">
+          <div class="preview-header">
+            <span>Sample Analysis Preview</span>
+            <span class="badge badge-unclear">Needs Clarification</span>
+          </div>
+          <div class="preview-quote-box">
+            "Build a <span class="hl-unclear">modern</span> <span class="hl-confirmed">website</span> <span
+              class="hl-unclear">quickly</span>. We need <span class="hl-confirmed">login</span>. <span
+              class="hl-excluded">No payment integration is needed.</span>"
+          </div>
+          <div class="preview-row">
+            <div>
+              <strong>Login and registration system</strong>
+              <div class="field-hint">Quote Lock: Exact match verified</div>
+            </div>
+            <span class="badge badge-confirmed">Confirmed</span>
+          </div>
+          <div class="preview-row">
+            <div>
+              <strong>Payment integration</strong>
+              <div class="field-hint">Negation detected: "No payment..."</div>
+            </div>
+            <span class="badge badge-excluded">Excluded</span>
+          </div>
+          <div class="preview-row">
+            <div>
+              <strong>Timeline ("quickly") &amp; "modern"</strong>
+              <div class="field-hint">Needs concrete date &amp; references</div>
+            </div>
+            <span class="badge badge-unclear">Unclear</span>
+          </div>
+          <div class="preview-row">
+            <div>
+              <strong>Budget &amp; Completion Criteria</strong>
+              <div class="field-hint">Not provided in original request</div>
+            </div>
+            <span class="badge badge-missing">Missing</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>How Briefly AI Works</h2>
+            <p>A transparent, evidence-first pipeline that keeps humans in control of every requirement decision.</p>
+          </div>
+          <div class="grid-3">
+            <div class="feature-card">
+              <div class="step-num">1</div>
+              <h3>Paste the Client Request</h3>
+              <p>Drop in an informal WhatsApp chat, email thread, or short note. Our modular rule engine parses scope,
+                features, timeline, budget, and vague terms immediately.</p>
+            </div>
+            <div class="feature-card">
+              <div class="step-num">2</div>
+              <h3>Quote Lock &amp; AI Review</h3>
+              <p>Every Confirmed item must match an exact verbatim quote. Negations and uncertainty are flagged
+                automatically. Optionally invoke Gemini AI as a verified second reader.</p>
+            </div>
+            <div class="feature-card">
+              <div class="step-num">3</div>
+              <h3>Clarify, Loop &amp; Sign Off</h3>
+              <p>Send prioritized questions to your client, record their answers as separate sources in MongoDB, watch
+                the brief recalculate safely, and verify readiness before starting.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Built for Accuracy, Not Guesswork</h2>
+            <p>Three signature technical improvements designed specifically to eliminate scope creep before line one of
+              code.</p>
+          </div>
+          <div class="grid-3">
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Quote Lock + Negation Awareness</h3>
+              <p>Every Confirmed requirement requires an exact quote from the original request or a verified client
+                answer. Exclusions and "maybe later" statements are never misclassified.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+              </div>
+              <h3>Persistent Client Answer Loop</h3>
+              <p>Log client replies under each question without overwriting the original request. Replies are tagged
+                "Client Answer", re-verified, and synced into the editable brief.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Ready-to-Start &amp; Contradictions</h3>
+              <p>Automatically flags conflicting statements (such as five pages vs. single page) and blocks "Ready to
+                Start" status whenever critical decisions remain unresolved.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </div>
+              <h3>Editable Project Brief</h3>
+              <p>Generates a structured 10-section brief where only confirmed details are treated as agreed scope and
+                unresolved sections clearly display "To be confirmed".</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <h3>Prioritized Client Questions</h3>
+              <p>Automatically ranks questions into High (scope, features, deadline), Medium (budget, responsibilities),
+                and Low (design preferences) with one-click copy and custom editing.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <h3>Optional Gemini Second Reader</h3>
+              <p>Runs reliably with the rule engine alone. When configured, Gemini AI suggests subtle ambiguities and
+                checks wording — with every suggestion filtered through Quote Lock.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Made for Real-World Project Teams</h2>
+            <p>Designed for freelancers, agencies, developers, and project teams who value clarity and accuracy.</p>
+          </div>
+          <div class="grid-2">
+            <div class="feature-card">
+              <h3>Prevent Costly Scope Creep</h3>
+              <p>Document what the client explicitly requested, what was excluded, and what remains unconfirmed before
+                giving quotes or writing code.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Privacy &amp; Ownership First</h3>
+              <p>No private request text is logged or used to train models. User consent is required before saving, and
+                projects can be deleted permanently at any time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <span class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4" />
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </span>
+            Briefly AI
+          </span>
+          <p style="margin:8px 0 0;">
+            From vague requests to clear project briefs.
+          </p>
+        </div>
+
+        <div style="text-align:right;">
+          <p style="margin:0;">Smart. Clear. Reliable.</p>
+          <p style="opacity:0.75; margin-top:4px;">
+            © 2026 Briefly AI. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="brand" id="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M9 12l2 2 4-4" />
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            </svg>
+          </span>
+          Briefly AI
+        </a>
+      </div>
+
+      <!-- Back to Landing Page -->
+      <button type="button" class="home-nav-button" id="btn-back-home" aria-label="Back to Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9v12h14V9" />
+          <path d="M9 21v-7h6v7" />
+        </svg>
+        <span>Back to Home</span>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <div class="nav-section-label">Workspace</div>
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            Dashboard
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-view="analyzer">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            Request Analyzer
+          </span>
+        </button>
+
+        <div class="nav-section-label">Active Brief</div>
+        <button type="button" class="nav-item" data-view="results">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            Analysis Results
+          </span>
+          <span class="nav-count" id="nav-count-results">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="editor">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            Brief Editor
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-view="questions">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            Client Questions
+          </span>
+          <span class="nav-count" id="nav-count-questions">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="readiness">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Readiness Check
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer" id="sidebar-user-area"></div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span id="db-status-badge" class="badge badge-indigo">Checking status...</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-topbar-new">+ New Analysis</button>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <section id="view-dashboard"></section>
+        <section id="view-analyzer" class="hidden"></section>
+        <section id="view-results" class="hidden"></section>
+        <section id="view-editor" class="hidden"></section>
+        <section id="view-questions" class="hidden"></section>
+        <section id="view-readiness" class="hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="auth-modal-title">Sign in to Briefly AI</h2>
+        <button type="button" class="modal-close" id="btn-close-auth" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="modal-tab" data-auth-tab="register">Create Account</button>
+      </div>
+      <div id="auth-error" class="alert alert-danger hidden"></div>
+      <form id="auth-form">
+        <div id="auth-name-group" class="hidden" style="margin-bottom:14px;">
+          <label class="field-label" for="auth-name">Full Name</label>
+          <input class="input" type="text" id="auth-name" placeholder="Your full name" autocomplete="name" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="field-label" for="auth-email">Email Address</label>
+          <input class="input" type="email" id="auth-email" placeholder="you@example.com" required
+            autocomplete="email" />
+        </div>
+        <div style="margin-bottom:18px;">
+          <label class="field-label" for="auth-password">Password</label>
+          <input class="input" type="password" id="auth-password" placeholder="At least 8 characters" required
+            minlength="8" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="btn-auth-submit">Sign In</button>
+      </form>
+      <p class="field-hint" style="margin-top:14px; text-align:center;">
+        You can analyze requests right away as a guest. Sign in to save briefs and run the persistent Client Answer Loop
+        in MongoDB.
+      </p>
+    </div>
+  </div>
+
+  <div id="consent-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="consent-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="consent-modal-title">Save Project Brief</h2>
+        <button type="button" class="modal-close" id="btn-close-consent" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0;">
+        Before saving this client request to your MongoDB workspace, please review our privacy notice:
+      </p>
+      <ul style="font-size:0.86rem; color:var(--text-secondary); padding-left:18px; margin-bottom:16px;">
+        <li>Your project is stored securely and only accessible to your account.</li>
+        <li>Client requests are <strong>never</strong> logged or used to train AI models.</li>
+        <li>You can permanently delete the project and all client answers at any time.</li>
+      </ul>
+      <div style="margin-bottom:14px;">
+        <label class="field-label" for="save-project-title">Project Title</label>
+        <input class="input" type="text" id="save-project-title" placeholder="e.g., Company Website Redesign"
+          maxlength="200" />
+      </div>
+      <label
+        style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; margin-bottom:18px; cursor:pointer;">
+        <input type="checkbox" id="consent-checkbox" style="margin-top:3px;" />
+        <span>I have permission to analyze and store this client request in my private workspace.</span>
+      </label>
+      <div id="consent-error" class="alert alert-danger hidden"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-consent">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-save">Save to Database</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/analyzer.js"></script>
+  <script src="/js/results.js"></script>
+  <script src="/js/editor.js"></script>
+  <script src="/js/questions.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
