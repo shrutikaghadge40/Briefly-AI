@@ -141,14 +141,48 @@
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-pdf">
+  Export PDF
+</button>
             <button type="button" class="btn btn-violet btn-sm" id="btn-run-ai-review">
               Run Gemini AI Second Reader
             </button>
             <button type="button" class="btn btn-primary btn-sm" id="btn-save-from-results">
+
               ${state.activeProjectId ? 'Open Brief Editor' : 'Save Project'}
             </button>
           </div>
+
         </div>
+
+        </div>
+
+        ${
+          state.activeProjectId
+            ? `
+          <div class="card" style="margin-top:20px;">
+            <h3>AI Project Assistant</h3>
+            <textarea
+  id="project-assistant-question"
+  class="form-control"
+  rows="5"
+  maxlength="500"
+  placeholder="Ask anything about your project..."
+  style="width:100%; min-height:130px; box-sizing:border-box; resize:vertical; display:block; margin-bottom:12px; padding:14px;"
+></textarea>
+            <button
+            style="display:block;"
+              type="button"
+              class="btn btn-violet btn-sm"
+              id="btn-project-assistant"
+            >
+              Ask AI Project Assistant
+            </button>
+            <div id="project-assistant-output"></div>
+          </div>
+          `
+            : ''
+        }
 
         ${
           contradictions.length > 0
@@ -258,8 +292,16 @@
         callbacks.onOpenSaveModal();
       }
     });
+const exportBtn = container.querySelector('#btn-export-pdf');
+
+if (exportBtn) {
+  exportBtn.addEventListener('click', () => {
+    window.print();
+  });
+}
 
     const aiBtn = container.querySelector('#btn-run-ai-review');
+
     aiBtn.addEventListener('click', async () => {
       aiBtn.disabled = true;
       aiBtn.innerHTML = '<span class="spinner"></span> Reviewing...';
@@ -270,6 +312,30 @@
         aiBtn.textContent = 'Run Gemini AI Second Reader';
       }
     });
+
+    const assistantBtn = container.querySelector('#btn-project-assistant');
+
+    if (assistantBtn) {
+      assistantBtn.addEventListener('click', async () => {
+        const questionInput = container.querySelector('#project-assistant-question');
+        const output = container.querySelector('#project-assistant-output');
+
+        assistantBtn.disabled = true;
+        assistantBtn.textContent = 'Thinking...';
+
+        try {
+          const question = questionInput?.value?.trim() || '';
+          await callbacks.onProjectAssistant(question);
+        } catch (error) {
+          if (output) {
+            output.textContent = error.message || 'Assistant is unavailable.';
+          }
+        } finally {
+          assistantBtn.disabled = false;
+          assistantBtn.textContent = 'Ask AI Project Assistant';
+        }
+      });
+    }
   }
 
   global.BrieflyResults = {

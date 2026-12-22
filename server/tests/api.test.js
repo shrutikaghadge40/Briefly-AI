@@ -1,8 +1,11 @@
 'use strict';
 
+// Keep API tests independent of the developer's local .env file.
+process.env.NODE_ENV = 'test';
+process.env.GEMINI_API_KEY = '';
+
 const request = require('supertest');
 const app = require('../app');
-
 describe('Briefly AI REST API Endpoints', () => {
   test('GET /api/health returns 200 and service status', async () => {
     const res = await request(app).get('/api/health');

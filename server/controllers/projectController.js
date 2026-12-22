@@ -37,6 +37,19 @@ async function list(req, res, next) {
   }
 }
 
+async function analytics(req, res, next) {
+  try {
+    const data = await projectService.getProjectAnalytics(req.user.id);
+
+    return res.status(200).json({
+      success: true,
+      analytics: data
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 async function getOne(req, res, next) {
   try {
     const data = await projectService.getProjectById(req.user.id, req.params.id);
@@ -146,14 +159,45 @@ async function deleteAnswer(req, res, next) {
     return next(error);
   }
 }
+async function assistant(req, res, next) {
+  try {
+    const { runProjectAssistant } = require('../services/geminiService');
 
+    const question = typeof req.body?.question === 'string'
+      ? req.body.question.trim()
+      : '';
+
+    if (question.length > 500) {
+      return res.status(400).json({
+        success: false,
+        message: 'Question must be 500 characters or less.'
+      });
+    }
+
+    const data = await projectService.getProjectById(
+      req.user.id,
+      req.params.id
+    );
+
+    const result = await runProjectAssistant(data.project, question);
+
+    return res.status(200).json({
+      success: true,
+      assistant: result
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
 module.exports = {
   create,
   list,
+  analytics,
   getOne,
   update,
   remove,
   addAnswer,
   updateAnswer,
-  deleteAnswer
+  deleteAnswer,
+  assistant
 };

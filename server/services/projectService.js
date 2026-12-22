@@ -374,9 +374,87 @@ async function deleteClientAnswer(userId, projectId, answerId) {
   return { deleted: true, answerId, ...updated };
 }
 
+async function getProjectAnalytics(userId) {
+  const projects = await Project.find({ userId })
+    .select(
+      '_id projectTitle readinessStatus confirmedRequirements unclearRequirements missingRequirements excludedRequirements createdAt updatedAt'
+    )
+    .lean();
+
+  const projectIds = projects.map((project) => project._id);
+
+  const history = projectIds.length
+    ? await AnalysisHistory.find({ projectId: { $in: projectIds } })
+        .sort({ createdAt: 1 })
+        .select('projectId analysisVersion trigger analysisResults createdAt')
+        .lean()
+    : [];
+
+  const analytics = {
+    totalProjects: projects.length,
+    readyCount: 0,
+    needsClarificationCount: 0,
+    notReadyCount: 0,
+    totalConfirmed: 0,
+    totalUnclear: 0,
+    totalMissing: 0,
+    totalExcluded: 0,
+    totalContradictions: 0,
+    averageReadiness: 0,
+    readinessTrend: [],
+    recentActivity: []
+  };
+
+  let readinessTotal = 0;
+
+  for (const project of projects) {
+    const readiness = project.readinessStatus || {};
+
+    if (readiness.status === 'Ready to Start') {
+      analytics.readyCount += 1;
+    } else if (readiness.status === 'Needs Clarification') {
+      analytics.needsClarificationCount += 1;
+    } else {
+      analytics.notReadyCount += 1;
+    }
+
+    analytics.totalConfirmed += readiness.confirmedCount || 0;
+    analytics.totalUnclear += readiness.unclearCount || 0;
+    analytics.totalMissing += readiness.missingCount || 0;
+    analytics.totalExcluded += readiness.excludedCount || 0;
+    analytics.totalContradictions += readiness.contradictionCount || 0;
+
+    readinessTotal += readiness.score || 0;
+  }
+
+  if (projects.length) {
+    analytics.averageReadiness = Math.round(
+      readinessTotal / projects.length
+    );
+  }
+
+  analytics.readinessTrend = history.slice(-12).map((item) => ({
+    projectId: String(item.projectId),
+    version: item.analysisVersion,
+    score: item.analysisResults?.readinessScore || 0,
+    status: item.analysisResults?.readinessStatus || 'Not Ready',
+    date: item.createdAt
+  }));
+
+  analytics.recentActivity = history.slice(-8).reverse().map((item) => ({
+    projectId: String(item.projectId),
+    version: item.analysisVersion,
+    trigger: item.trigger,
+    date: item.createdAt
+  }));
+
+  return analytics;
+}
+
 module.exports = {
   createProject,
   listProjects,
+  getProjectAnalytics,
   getProjectById,
   updateProject,
   deleteProject,

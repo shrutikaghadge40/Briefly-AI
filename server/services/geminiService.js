@@ -101,9 +101,11 @@ function buildSecondReaderPrompt(originalRequest, clientAnswers = []) {
  * Never throws on unconfigured API key or AI service failure — returns structured fallback info.
  */
 async function runSecondReaderReview(originalRequest, options = {}) {
-  const { clientAnswers = [], aiClient = null } = options;
+  const { clientAnswers = [] } = options;
 
-  const client = aiClient || getGeminiClient();
+const client = Object.prototype.hasOwnProperty.call(options, 'aiClient')
+  ? options.aiClient
+  : getGeminiClient();
 
   if (!client) {
     return {
@@ -262,8 +264,164 @@ async function runSecondReaderReview(originalRequest, options = {}) {
   }
 }
 
+/**
+ * AI Project Assistant
+ * Provides planning suggestions without changing confirmed requirements.
+ */
+async function runProjectAssistant(project, question = '') {
+  const client = getGeminiClient();
+
+  const fallback = {
+    available: false,
+    usedFallback: true,
+    model: null,
+    message: 'Gemini API is unavailable. Please configure the API key.',
+    suggestions: {
+      featureSuggestions: [],
+      potentialRisks: [],
+      improvementIdeas: [],
+      nextSteps: []
+    }
+  };
+
+  if (!client) return fallback;
+
+  try {
+    const prompt = `
+You are Briefly AI's Project Planning Assistant.
+
+Analyze the saved project and answer the user's question.
+
+IMPORTANT RULES:
+1. Never invent or assume client-confirmed requirements.
+2. Clearly label every recommendation as an AI suggestion.
+3. Never modify or reclassify existing requirements.
+4. Distinguish known project information from assumptions.
+5. Give practical, concise and technically realistic advice.
+6. If information is missing, recommend asking the client.
+
+PROJECT INFORMATION:
+Title: ${project.projectTitle}
+Original Request: ${project.originalRequest}
+Overview: ${project.projectOverview || 'Not provided'}
+
+Confirmed Requirements:
+${JSON.stringify(project.confirmedRequirements || [])}
+
+Unclear Requirements:
+${JSON.stringify(project.unclearRequirements || [])}
+
+Missing Requirements:
+${JSON.stringify(project.missingRequirements || [])}
+
+Project Brief:
+${JSON.stringify(project.brief || {})}
+
+Readiness:
+${JSON.stringify(project.readinessStatus || {})}
+
+USER QUESTION:
+${question || 'Review this project and suggest improvements.'}
+
+Return ONLY valid JSON:
+{
+  "featureSuggestions": ["string"],
+  "potentialRisks": ["string"],
+  "improvementIdeas": ["string"],
+  "nextSteps": ["string"],
+  "summary": "string"
+}
+`;
+
+    let response;
+
+for (let attempt = 0; attempt < 3; attempt += 1) {
+  try {
+    response = await client.models.generateContent({
+      model: config.geminiModel,
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json',
+        temperature: 0.3
+      }
+    });
+
+    break;
+  } catch (error) {
+    const errorMessage = String(error?.message || '');
+    const status = Number(error?.status || error?.code || '');
+
+    const retryable =
+      [429, 500, 502, 503, 504].includes(status) ||
+      /"code"\s*:\s*(429|500|502|503|504)|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|temporarily unavailable/i.test(errorMessage);
+
+    if (!retryable || attempt === 2) {
+      throw error;
+    }
+
+    const delayMs = 1000 * (2 ** attempt);
+
+    logger.warn('Gemini Project Assistant request failed; retrying.', {
+      attempt: attempt + 1,
+      delayMs
+    });
+
+    await new Promise(resolve => setTimeout(resolve, delayMs));
+  }
+}
+
+    const parsed = parseJsonResponse(
+      typeof response?.text === 'string' ? response.text : ''
+    );
+
+    if (!parsed || typeof parsed !== 'object') {
+      return {
+        ...fallback,
+        available: true,
+        message: 'AI returned an invalid response. Please try again.'
+      };
+    }
+
+    const safeList = (value) =>
+      Array.isArray(value)
+        ? value
+            .filter((item) => typeof item === 'string')
+            .map((item) => item.trim().slice(0, 500))
+            .filter(Boolean)
+            .slice(0, 8)
+        : [];
+
+    return {
+      available: true,
+      usedFallback: false,
+      model: config.geminiModel,
+      message: 'AI planning suggestions generated. Review them before making project decisions.',
+      suggestions: {
+        featureSuggestions: safeList(parsed.featureSuggestions),
+        potentialRisks: safeList(parsed.potentialRisks),
+        improvementIdeas: safeList(parsed.improvementIdeas),
+        nextSteps: safeList(parsed.nextSteps),
+        summary: typeof parsed.summary === 'string'
+          ? parsed.summary.slice(0, 1000)
+          : ''
+      }
+    };
+  } catch (error) {
+    logger.error('AI Project Assistant failed.', {
+      reason: error.message
+    });
+
+    return {
+      ...fallback,
+      available: true,
+      message: 'AI Project Assistant is temporarily unavailable. Please try again.'
+    };
+  }
+}
+
 module.exports = {
   runSecondReaderReview,
+  runProjectAssistant,
   buildSecondReaderPrompt,
   parseJsonResponse
 };

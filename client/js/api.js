@@ -154,7 +154,13 @@
     aiReview: (payload) =>
       request('/ai-review', { method: 'POST', body: JSON.stringify(payload) }),
     listProjects: () => request('/projects'),
+    getAnalytics: () => request('/projects/analytics'),
     getProject: (id) => request(`/projects/${encodeURIComponent(id)}`),
+    projectAssistant: (id, payload) =>
+  request(`/projects/${encodeURIComponent(id)}/assistant`, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  }),
     createProject: (payload) =>
       request('/projects', { method: 'POST', body: JSON.stringify(payload) }),
     updateProject: (id, payload) =>
